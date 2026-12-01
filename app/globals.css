@@ -2,31 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Palette derived from the official logo: aqua, charcoal, red and washer blue. */
+/* Bright, airy laundry aesthetic inspired by clean ocean blue, ice-sky, and deep navy. */
 :root {
-  --background: 180 25% 98%;
-  --foreground: 190 30% 14%;
+  --background: 210 50% 99%;
+  --foreground: 210 62% 16%;
   --card: 0 0% 100%;
-  --card-foreground: 190 30% 14%;
-  --primary: 183 62% 31%;
+  --card-foreground: 210 62% 16%;
+  --primary: 211 91% 47%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 180 55% 94%;
-  --secondary-foreground: 190 30% 14%;
-  --muted: 180 20% 94%;
-  --muted-foreground: 190 10% 39%;
-  --accent: 180 55% 94%;
-  --accent-foreground: 190 30% 14%;
-  --border: 180 15% 85%;
-  --input: 180 15% 82%;
-  --ring: 183 62% 31%;
-  --radius: 0.85rem;
+  --secondary: 212 95% 95%;
+  --secondary-foreground: 211 91% 47%;
+  --muted: 210 35% 95%;
+  --muted-foreground: 213 20% 42%;
+  --accent: 212 95% 95%;
+  --accent-foreground: 210 62% 16%;
+  --border: 212 32% 90%;
+  --input: 212 30% 86%;
+  --ring: 211 91% 47%;
+  --radius: 1rem;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { margin: 0; background: hsl(var(--background)); color: hsl(var(--foreground)); }
-::selection { background: #baf4f4; color: #18383b; }
-:focus-visible { outline: 2px solid #167f86; outline-offset: 3px; }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.25rem;
+}
+
+body {
+  margin: 0;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+::selection {
+  background: #cde5ff;
+  color: #0f2942;
+}
+
+:focus-visible {
+  outline: 2px solid #0b74e5;
+  outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,11 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Clock3, Facebook, MapPin, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BedDouble,
+  CheckCircle2,
+  Clock3,
+  Facebook,
+  Info,
+  Layers,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Shirt,
+  SlidersHorizontal,
+  Smile,
+  Sparkles,
+  Timer,
+  Wind,
+  Zap,
+} from "lucide-react";
 import { MobileNav } from "@/components/mobile-nav";
 import { BackToTop } from "@/components/back-to-top";
 import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { formatPrice, fullServiceRates, selfServiceRates, serviceSurcharges } from "@/lib/pricing";
+import { cn } from "@/lib/utils";
 
 const business = {
   name: "NTA Lavamos Laundry Shop",
@@ -16,231 +37,679 @@ const business = {
   facebook: "https://www.facebook.com/profile.php?id=100090370825470",
 };
 
+const serviceHighlights = [
+  {
+    title: "Wash, Dry & Fold",
+    description: "Complete drop-off laundry care with detergent and fabcon options.",
+    icon: Shirt,
+  },
+  {
+    title: "Self-Service",
+    description: "Use our commercial washers and dryers at your own pace.",
+    icon: SlidersHorizontal,
+  },
+  {
+    title: "Heavy & Comforters",
+    description: "Dedicated loads for denim, towels, curtains, and comforters.",
+    icon: BedDouble,
+  },
+  {
+    title: "Rush Service",
+    description: "Priority queue processing available for +₱50 per load.",
+    icon: Timer,
+  },
+] as const;
+
+const howItWorksSteps = [
+  {
+    step: "1",
+    title: "Visit or Call Ahead",
+    description: "Drop by Poblacion Road or call us to check machine availability.",
+  },
+  {
+    step: "2",
+    title: "Drop Off or Self-Serve",
+    description: "Choose full-service wash, dry & fold or run the machines yourself.",
+  },
+  {
+    step: "3",
+    title: "Get Fresh Clothes",
+    description: "Pick up clean, fresh, and neatly folded laundry ready to wear.",
+  },
+] as const;
+
+const whyChoosePoints = [
+  "Full-service drop-off & self-service options",
+  "Clean commercial washers and dryers",
+  "Transparent per-load pricing with no hidden fees",
+  "Convenient Poblacion Road location in Bato",
+] as const;
+
+const loadCapacities = [
+  {
+    title: "Light load",
+    capacity: "8 kg",
+    description: "T-shirts, shorts, underwear, thin pajamas, blouses and other lightweight garments.",
+    icon: Wind,
+    accent: "bg-brand-blue-soft text-primary",
+  },
+  {
+    title: "Standard mixed load",
+    capacity: "7 kg",
+    description: "A combination of light and regular garments such as shirts, pants and pajamas.",
+    icon: Shirt,
+    accent: "bg-brand-blue-soft text-primary",
+  },
+  {
+    title: "Heavy load",
+    capacity: "7 kg",
+    description: "Jeans, denim clothing, towels, curtains, hoodies, sweatshirts and jackets.",
+    icon: Layers,
+    accent: "bg-brand-red-soft text-brand-red",
+  },
+  {
+    title: "Comforter",
+    capacity: "1 piece",
+    description: "One comforter per load for thorough washing and drying.",
+    icon: BedDouble,
+    accent: "bg-brand-blue-soft text-primary",
+  },
+] as const;
+
 const mapQuery = encodeURIComponent(business.name + ", " + business.address);
 const mapEmbed = "https://www.google.com/maps?q=" + mapQuery + "&t=k&z=18&output=embed";
 const mapLink = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(business.name + ", " + business.address);
 
 export default function Home() {
   return (
-    <main id="top" className="overflow-x-clip">
-      <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/95 shadow-sm backdrop-blur-sm">
-        <div className="container relative flex h-[76px] items-center justify-between">
-        <Link href="#" className="flex items-center gap-3" aria-label="NTA Lavamos home">
-          <Image src="/lavamos%20logo.jpg" alt="NTA Lavamos Laundry Shop logo" width={112} height={63} priority className="h-12 w-auto rounded-md object-contain" />
-          <span className="sr-only">NTA Lavamos Laundry Shop · Bato</span>
-        </Link>
-        <nav aria-label="Main navigation" className="hidden items-center gap-4 text-xs font-semibold text-brand-deep lg:flex xl:text-sm">
-          <Link className="transition-colors hover:text-primary" href="#services">Services & rates</Link>
-          <Link className="transition-colors hover:text-primary" href="#gallery">Our shop</Link>
-          <Link className="transition-colors hover:text-primary" href="#visit">Location & hours</Link>
-          <a href={business.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-brand-deep transition hover:border-primary hover:text-primary"><Facebook size={15} /> Facebook</a>
-        </nav>
-        <MobileNav facebookHref={business.facebook} />
+    <main id="top" className="overflow-x-clip bg-white">
+      <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-white/95 backdrop-blur-md">
+        <div className="container relative flex h-[76px] items-center justify-between gap-4">
+          <Link href="#top" className="flex items-center gap-2.5 rounded-xl" aria-label="NTA Lavamos home">
+            <Image
+              src="/lavamos%20logo.jpg"
+              alt="NTA Lavamos Laundry Shop logo"
+              width={96}
+              height={54}
+              priority
+              className="h-11 w-auto rounded-lg object-contain"
+            />
+            <span className="hidden leading-tight sm:block">
+              <strong className="block text-base font-extrabold tracking-tight text-brand-deep">NTA Lavamos</strong>
+              <span className="block text-[11px] font-semibold text-muted-foreground">Laundry Shop · Bato</span>
+            </span>
+          </Link>
+
+          <nav aria-label="Main navigation" className="hidden items-center gap-1 text-sm font-semibold text-brand-deep lg:flex">
+            <Link className="rounded-full px-3.5 py-2 transition-colors hover:bg-brand-blue-soft/70 hover:text-primary" href="#top">
+              Home
+            </Link>
+            <Link className="rounded-full px-3.5 py-2 transition-colors hover:bg-brand-blue-soft/70 hover:text-primary" href="#services">
+              Services
+            </Link>
+            <Link className="rounded-full px-3.5 py-2 transition-colors hover:bg-brand-blue-soft/70 hover:text-primary" href="#pricing">
+              Pricing
+            </Link>
+            <Link className="rounded-full px-3.5 py-2 transition-colors hover:bg-brand-blue-soft/70 hover:text-primary" href="#about">
+              Our Shop
+            </Link>
+            <Link className="rounded-full px-3.5 py-2 transition-colors hover:bg-brand-blue-soft/70 hover:text-primary" href="#visit">
+              Location
+            </Link>
+          </nav>
+
+          <div className="hidden items-center gap-2.5 lg:flex">
+            <a
+              href={business.phoneHref}
+              className={buttonVariants({ variant: "default", size: "sm" })}
+            >
+              Call the Shop
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          </div>
+
+          <MobileNav facebookHref={business.facebook} phoneHref={business.phoneHref} />
         </div>
       </header>
 
-      <section className="relative isolate overflow-hidden bg-background">
-        <div className="pointer-events-none absolute inset-0 -z-20" aria-hidden="true">
-          <Image
-            src="/lavamos%20shop.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[58%_center] sm:object-[62%_center] lg:object-[58%_center]"
-          />
-        </div>
-        <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(248,251,251,0.99)_0%,rgba(248,251,251,0.98)_38%,rgba(248,251,251,0.96)_58%,rgba(248,251,251,0.91)_78%,rgba(248,251,251,0.84)_100%)] sm:bg-[linear-gradient(to_bottom,rgba(248,251,251,0.98)_0%,rgba(248,251,251,0.90)_34%,rgba(248,251,251,0.62)_58%,rgba(248,251,251,0.20)_100%)] lg:bg-[linear-gradient(to_right,rgba(248,251,251,0.97)_0%,rgba(248,251,251,0.91)_25%,rgba(248,251,251,0.62)_43%,rgba(248,251,251,0.18)_63%,rgba(248,251,251,0.04)_100%)]"
-          aria-hidden="true"
-        />
-        <div className="container relative grid min-h-0 items-start py-8 pb-12 sm:min-h-[620px] sm:items-center sm:py-14 lg:min-h-[680px] lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
-          <div className="relative z-10 max-w-[650px]">
-            <Badge variant="secondary" className="border-0 bg-brand-mint text-brand-deep">Bato, Camarines Sur</Badge>
-            <h1 className="mt-5 max-w-[650px] text-[clamp(2.75rem,9vw,5.8rem)] font-black leading-[0.98] tracking-[-0.065em] text-brand-deep sm:mt-6">
-              Fresh clothes.<br /><span className="text-primary">Lighter days.</span>
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#E8F2FF] via-[#F5FAFF] to-[#DCEBFF] pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-14 lg:pb-28">
+        <div className="container relative z-10 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          <div className="max-w-[590px]">
+            <Badge variant="secondary" className="shadow-sm">
+              Clean Clothes. Lighter Days.
+            </Badge>
+
+            <h1 className="mt-5 text-[clamp(2.35rem,6vw,4.15rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-brand-deep sm:mt-6">
+              Fresh, Clean Laundry{" "}
+              <span className="block text-primary">in Bato, Cam. Sur</span>
             </h1>
-            <p className="mt-5 max-w-lg text-sm leading-7 text-muted-foreground sm:mt-6 sm:text-base sm:leading-8">
-              Looking for a nearby laundry service in Bato? Visit NTA Lavamos Laundry Shop along Poblacion Road or call ahead to ask about current services and rates.
+
+            <p className="mt-4 max-w-lg text-sm leading-7 text-muted-foreground sm:mt-5 sm:text-base sm:leading-7">
+              Fresh, clean, and neatly folded clothes — with full-service drop-off and self-service machines along Poblacion Road.
             </p>
-            <div className="mt-7 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <a href={business.phoneHref} className="inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg bg-primary px-5 text-sm font-bold text-white shadow-soft transition hover:bg-primary/90 sm:w-auto sm:px-6"><Phone size={17} /> Call the shop</a>
-              <a href={mapLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border border-brand-deep/10 bg-white/90 px-4 text-sm font-bold text-brand-deep shadow-sm transition hover:border-primary hover:text-primary sm:justify-start sm:gap-0 sm:border-0 sm:bg-transparent sm:px-3 sm:shadow-none">Get directions <ArrowUpRight className="ml-2" size={17} /></a>
-            </div>
-            <div className="mt-8 inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-white/80 bg-white/85 px-3 py-2 text-xs text-muted-foreground shadow-sm backdrop-blur-sm sm:mt-10 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:shadow-none">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-brand-red" />
-              <strong className="text-brand-deep">Wash · Dry · Fold</strong>
-              <span>Full-service and self-service options</span>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section id="gallery" className="bg-background py-14 sm:py-20 lg:py-24">
-        <div className="container">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Inside NTA Lavamos</p>
-            <h2 className="mt-4 text-4xl font-black tracking-tight text-brand-deep sm:text-5xl">A closer look at our shop.</h2>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">See the laundry machines and customer area at our Bato location.</p>
-          </div>
-          <div className="mt-8 grid gap-5 sm:mt-10 sm:gap-6 md:grid-cols-2">
-            <figure className="overflow-hidden rounded-3xl border border-border bg-white shadow-sm">
-              <Image src="/lavamos%20shop.jpg" alt="Commercial washer and dryer machines inside NTA Lavamos Laundry Shop" width={1024} height={1365} sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1023px) calc((100vw - 4rem) / 2), 568px" className="h-[280px] w-full object-cover sm:h-[380px] lg:h-[460px]" />
-              <figcaption className="px-5 py-4 text-sm font-semibold text-brand-deep">Our laundry machines</figcaption>
-            </figure>
-            <figure className="overflow-hidden rounded-3xl border border-border bg-white shadow-sm">
-              <Image src="/lavamos%20shop%201.jpg" alt="Laundry machines, customer weighing scale and shop interior at NTA Lavamos Laundry Shop" width={1400} height={1050} sizes="(max-width: 767px) calc(100vw - 2.5rem), (max-width: 1023px) calc((100vw - 4rem) / 2), 568px" className="h-[280px] w-full object-cover sm:h-[380px] lg:h-[460px]" />
-              <figcaption className="px-5 py-4 text-sm font-semibold text-brand-deep">Weighing and laundry area</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      <section id="services" className="bg-brand-mint/70 py-14 sm:py-20 lg:py-24">
-        <div className="container">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Services & pricing</p>
-            <h2 className="mt-4 text-4xl font-black tracking-tight text-brand-deep sm:text-5xl">Laundry made simple.</h2>
-            <p className="mt-4 text-sm leading-7 text-muted-foreground">Choose full-service laundry or use the self-service machines. Prices below follow the shop&apos;s supplied rate poster.</p>
-          </div>
-
-          <div className="mt-8 grid gap-5 sm:mt-10 sm:gap-6 lg:grid-cols-2">
-            <Card className="overflow-hidden rounded-3xl border-0 shadow-sm">
-              <div className="bg-brand-red px-6 py-5 text-white">
-                <h3 className="text-2xl font-black">Full-service</h3>
-                <p className="mt-1 text-sm text-white/90">Wash, dry and fold</p>
-              </div>
-              <CardContent className="p-4 sm:p-6">
-                <ul className="divide-y divide-border">
-                  {fullServiceRates.map((rate) => (
-                    <li key={rate.id} className="flex items-start justify-between gap-4 py-4 text-sm">
-                      <span className="font-semibold text-brand-deep">{rate.label}</span>
-                      <strong className="whitespace-nowrap text-lg font-black text-brand-red">{formatPrice(rate.price)}</strong>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 rounded-xl bg-brand-red-soft p-4 text-xs leading-5 text-brand-red">For detergent and fabcon add-ons, refer to the shop&apos;s price list.</p>
-              </CardContent>
-            </Card>
-
-            <Card className="overflow-hidden rounded-3xl border-0 shadow-sm">
-              <div className="bg-brand-blue px-6 py-5 text-white">
-                <h3 className="text-2xl font-black">Self-service</h3>
-                <p className="mt-1 text-sm text-white/90">Select the machine service you need</p>
-              </div>
-              <CardContent className="p-6">
-                <ul className="divide-y divide-border">
-                  {selfServiceRates.map((rate) => (
-                    <li key={rate.id} className="flex items-center justify-between gap-4 py-3 text-sm">
-                      <span className="font-semibold text-brand-deep">{rate.label}</span>
-                      <strong className="text-lg font-black text-brand-blue">{formatPrice(rate.price)}</strong>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 rounded-xl bg-brand-blue-soft p-4 text-xs leading-5 text-brand-deep">Available upon request and subject to machine availability and laundry volume.</p>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="mt-5 grid gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-            <Card className="rounded-3xl border-0 shadow-sm">
-              <CardContent className="p-6 sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Service turnaround</p>
-                <div className="mt-5 grid gap-4 md:grid-cols-2">
-                  <div className="rounded-2xl bg-brand-blue-soft p-5">
-                    <h3 className="font-extrabold text-brand-deep">Regular service</h3>
-                    <p className="mt-1 text-2xl font-black text-primary">No extra fee</p>
-                    <p className="mt-3 text-xs leading-5 text-muted-foreground">Processed according to the regular queue. Same-day service may be available when daily capacity allows. During peak periods, orders may be scheduled for next-day or later pickup.</p>
-                  </div>
-                  <div className="rounded-2xl bg-brand-red-soft p-5">
-                    <h3 className="font-extrabold text-brand-deep">Rush service</h3>
-                    <p className="mt-1 text-2xl font-black text-brand-red">+{formatPrice(serviceSurcharges.rush.amount)} / {serviceSurcharges.rush.unit}</p>
-                    <p className="mt-3 text-xs leading-5 text-muted-foreground">{serviceSurcharges.rush.description}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="rounded-3xl border-0 shadow-sm">
-              <CardContent className="p-6 sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Laundry load capacity</p>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-2">
-                  <div className="rounded-2xl bg-brand-mint p-4"><p className="text-sm font-extrabold text-brand-deep">Light load</p><p className="mt-1 text-2xl font-black text-primary">8 kg</p><p className="mt-1 text-xs text-muted-foreground">T-shirts, shorts, underwear, thin pajamas, blouses and other lightweight garments.</p></div>
-                  <div className="rounded-2xl bg-brand-blue-soft p-4"><p className="text-sm font-extrabold text-brand-deep">Standard mixed load</p><p className="mt-1 text-2xl font-black text-primary">7 kg</p><p className="mt-1 text-xs text-muted-foreground">A combination of light and regular garments such as shirts, pants and pajamas.</p></div>
-                  <div className="rounded-2xl bg-brand-red-soft p-4"><p className="text-sm font-extrabold text-brand-deep">Heavy load</p><p className="mt-1 text-2xl font-black text-primary">7 kg</p><p className="mt-1 text-xs text-muted-foreground">Jeans, denim clothing, towels, curtains, hoodies, sweatshirts and jackets.</p></div>
-                  <div className="rounded-2xl bg-brand-red-soft p-4"><p className="text-sm font-extrabold text-brand-deep">Comforter</p><p className="mt-1 text-2xl font-black text-primary">1 piece</p><p className="mt-1 text-xs text-muted-foreground">One comforter per load.</p></div>
-                </div>
-                <p className="mt-4 text-[11px] leading-5 text-muted-foreground"><strong className="text-brand-deep">Important:</strong> Load capacity may be reduced depending on size, thickness, weight and type of laundry to ensure proper washing and drying.</p>
-              </CardContent>
-            </Card>
-          </div>
-
-          <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-5 text-muted-foreground">Please contact NTA Lavamos to confirm availability and any current price-list updates before visiting.</p>
-        </div>
-      </section>
-
-      <section id="visit" className="container pb-14 sm:pb-20 lg:pb-28">
-        <div className="grid overflow-hidden rounded-3xl bg-brand-mint lg:grid-cols-[0.78fr_1.22fr]">
-          <div className="p-8 sm:p-12">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Find the shop</p>
-            <h2 className="mt-4 text-4xl font-black tracking-tight text-brand-deep">Visit <span className="text-primary">NTA Lavamos.</span></h2>
-            <div className="mt-8 space-y-6">
-              <div className="flex items-start gap-3"><MapPin className="mt-0.5 text-primary" size={20} /><span><strong className="block text-sm text-brand-deep">Address</strong><span className="text-sm leading-6 text-muted-foreground">{business.address}</span></span></div>
-              <div className="flex items-start gap-3"><Clock3 className="mt-0.5 text-primary" size={20} /><span><strong className="block text-sm text-brand-deep">Opening hours</strong><span className="text-sm text-muted-foreground">{business.hours}</span></span></div>
-              <div className="flex items-start gap-3"><Phone className="mt-0.5 text-primary" size={20} /><span><strong className="block text-sm text-brand-deep">Phone</strong><a className="text-sm text-primary hover:underline" href={business.phoneHref}>{business.phone}</a></span></div>
-            </div>
-            <a href={mapLink} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-bold text-white hover:bg-primary/90 sm:w-auto">Open in Google Maps <ArrowUpRight size={16} /></a>
-          </div>
-          <div className="h-[300px] bg-brand-mint sm:h-[380px] lg:h-auto lg:min-h-[420px]">
-            <iframe
-              title="Interactive Google Map showing NTA Lavamos Laundry Shop in Bato, Camarines Sur"
-              src={mapEmbed}
-              width="100%"
-              height="100%"
-              className="h-full min-h-[300px] w-full border-0 sm:min-h-[380px] lg:min-h-[420px]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-          </div>
-        </div>
-      </section>
-
-      <footer className="bg-brand-deep text-white">
-        <div className="container border-t border-white/10 py-10 sm:py-12">
-          <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_1fr] lg:gap-12">
-            <div>
-              <Link href="#" aria-label="NTA Lavamos home" className="inline-flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep">
-                <Image src="/lavamos%20logo.jpg" alt="NTA Lavamos Laundry Shop logo" width={112} height={63} className="h-12 w-auto rounded-md object-contain" />
+            <div className="mt-7 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+              <a
+                href={business.phoneHref}
+                className={cn(buttonVariants({ variant: "default", size: "lg" }), "w-full shadow-soft sm:w-auto")}
+              >
+                Call the Shop
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <Link
+                href="#pricing"
+                className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full sm:w-auto")}
+              >
+                View Pricing
+                <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
-              <h2 className="mt-4 text-lg font-extrabold tracking-tight">NTA Lavamos Laundry Shop</h2>
-              <p className="mt-2 max-w-sm text-sm leading-6 text-white/70">Your neighborhood laundry shop in Bato, Camarines Sur. Choose full-service or self-service laundry options.</p>
-              <a href={business.facebook} target="_blank" rel="noopener noreferrer" aria-label="Visit NTA Lavamos on Facebook (opens in a new tab)" className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-md text-sm font-semibold text-white/85 transition hover:text-brand-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-brand-deep">
-                <Facebook size={16} /> Follow us on Facebook <ArrowUpRight size={14} />
+            </div>
+
+            <div className="mt-8 grid grid-cols-3 gap-3 border-t border-border/70 pt-6 sm:mt-10 sm:max-w-lg sm:gap-6">
+              <div className="flex items-start gap-2">
+                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary">
+                  <Zap size={14} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-extrabold text-brand-deep sm:text-sm">Fast Service</p>
+                  <p className="text-[11px] text-muted-foreground">Regular &amp; Rush</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary">
+                  <ShieldCheck size={14} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-extrabold text-brand-deep sm:text-sm">Clean Care</p>
+                  <p className="text-[11px] text-muted-foreground">Wash · Dry · Fold</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary">
+                  <Smile size={14} aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-extrabold text-brand-deep sm:text-sm">Affordable</p>
+                  <p className="text-[11px] text-muted-foreground">From ₱10 – ₱190</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div className="mb-3 flex items-center justify-end gap-2 pr-2">
+              <Sparkles size={18} className="text-primary/70" aria-hidden="true" />
+              <p className="font-hand -rotate-2 text-xl font-bold text-brand-navy sm:text-2xl">
+                We do the laundry, so you don&apos;t have to!
+              </p>
+            </div>
+            <div className="relative overflow-hidden rounded-3xl border-4 border-white bg-white shadow-soft">
+              <Image
+                src="/lavamos%20shop.jpg"
+                alt="Commercial washer and dryer machines inside NTA Lavamos Laundry Shop"
+                width={1024}
+                height={1365}
+                priority
+                sizes="(max-width: 1023px) calc(100vw - 2.5rem), 520px"
+                className="h-[290px] w-full object-cover sm:h-[370px] lg:h-[420px]"
+              />
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-2xl bg-white/95 px-4 py-2.5 shadow-card backdrop-blur-sm">
+                <div className="flex items-center gap-2 text-xs font-bold text-brand-deep">
+                  <MapPin size={14} className="shrink-0 text-primary" aria-hidden="true" />
+                  <span>Poblacion Road, Bato</span>
+                </div>
+                <span className="text-[11px] font-semibold text-primary">{business.hours}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden leading-none" aria-hidden="true">
+          <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-8 w-full sm:h-12" preserveAspectRatio="none">
+            <path d="M0 40C240 80 480 0 720 32C960 64 1200 12 1440 42V72H0V40Z" fill="#ffffff" />
+          </svg>
+        </div>
+      </section>
+
+      <section id="services" className="bg-white py-14 sm:py-20">
+        <div className="container">
+          <div className="mx-auto max-w-2xl text-center">
+            <Badge variant="secondary">Our Services</Badge>
+            <h2 className="mt-3.5 text-3xl font-extrabold tracking-tight text-brand-deep sm:text-4xl">
+              Comprehensive Laundry Services
+            </h2>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
+              From everyday clothes to comforters and rush loads, we&apos;ve got you covered.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {serviceHighlights.map((service) => {
+              const Icon = service.icon;
+              return (
+                <Card key={service.title} className="rounded-2xl border border-border/70 bg-white p-6 text-center shadow-card transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-soft">
+                  <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-brand-blue-soft text-primary">
+                    <Icon size={26} aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-4 text-base font-extrabold text-brand-deep">{service.title}</h3>
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">
+                    {service.description}
+                  </p>
+                </Card>
+              );
+            })}
+          </div>
+
+          <div className="mt-12 rounded-3xl border border-[#CFE3FF] bg-[#E8F2FF] px-6 py-10 sm:mt-14 sm:px-10 sm:py-12">
+            <div className="text-center">
+              <h3 className="text-2xl font-extrabold tracking-tight text-brand-deep sm:text-3xl">How It Works</h3>
+              <p className="mt-1.5 text-sm font-medium text-muted-foreground">It&apos;s quick and easy!</p>
+            </div>
+
+            <div className="mt-8 grid items-start gap-8 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-4">
+              {howItWorksSteps.map((item, index) => (
+                <div key={item.step} className="contents">
+                  <div className="flex flex-col items-center text-center">
+                    <div className="flex items-center gap-2">
+                      <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-xs font-extrabold text-white shadow-sm">
+                        {item.step}
+                      </span>
+                      <h4 className="text-base font-extrabold text-brand-deep">{item.title}</h4>
+                    </div>
+                    <p className="mt-2 max-w-[230px] text-xs leading-5 text-muted-foreground sm:text-sm">
+                      {item.description}
+                    </p>
+                  </div>
+                  {index < howItWorksSteps.length - 1 && (
+                    <div className="hidden items-center justify-center pt-1 text-primary/40 md:flex" aria-hidden="true">
+                      <ArrowRight size={22} />
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" className="border-y border-[#DCE8F7] bg-[#EDF4FC] py-14 sm:py-20">
+        <div className="container">
+          <div className="mx-auto max-w-2xl text-center">
+            <Badge variant="secondary">Transparent Rates</Badge>
+            <h2 className="mt-3.5 text-3xl font-extrabold tracking-tight text-brand-deep sm:text-4xl">
+              Simple, Affordable Pricing
+            </h2>
+            <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
+              Choose full-service drop-off or self-service machines with clear per-load rates.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <Card className="flex flex-col overflow-hidden rounded-3xl border border-border/70 bg-white shadow-card">
+              <div className="flex items-center justify-between gap-4 bg-brand-red px-6 py-5 text-white">
+                <div>
+                  <h3 className="text-xl font-extrabold tracking-tight sm:text-2xl">Full-service</h3>
+                  <p className="mt-0.5 text-sm text-white/90">Wash, dry and fold</p>
+                </div>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/15">
+                  <Sparkles size={20} aria-hidden="true" />
+                </span>
+              </div>
+              <CardContent className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                <ul className="divide-y divide-border/80">
+                  {fullServiceRates.map((rate) => (
+                    <li key={rate.id} className="flex items-center justify-between gap-4 py-3.5 text-sm">
+                      <span className="font-semibold text-brand-deep">{rate.label}</span>
+                      <strong className="whitespace-nowrap text-lg font-extrabold tabular-nums text-brand-red">
+                        {formatPrice(rate.price)}
+                      </strong>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 flex items-start gap-2.5 rounded-2xl bg-brand-red-soft p-3.5 text-xs leading-5 text-brand-red">
+                  <Info size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
+                  <span>For detergent and fabcon add-ons, refer to the shop&apos;s price list.</span>
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="flex flex-col overflow-hidden rounded-3xl border border-border/70 bg-white shadow-card">
+              <div className="flex items-center justify-between gap-4 bg-primary px-6 py-5 text-white">
+                <div>
+                  <h3 className="text-xl font-extrabold tracking-tight sm:text-2xl">Self-service</h3>
+                  <p className="mt-0.5 text-sm text-white/90">Select the machine service you need</p>
+                </div>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/15">
+                  <SlidersHorizontal size={20} aria-hidden="true" />
+                </span>
+              </div>
+              <CardContent className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                <ul className="divide-y divide-border/80">
+                  {selfServiceRates.map((rate) => (
+                    <li key={rate.id} className="flex items-center justify-between gap-4 py-3.5 text-sm">
+                      <span className="font-semibold text-brand-deep">{rate.label}</span>
+                      <strong className="whitespace-nowrap text-lg font-extrabold tabular-nums text-primary">
+                        {formatPrice(rate.price)}
+                      </strong>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-5 flex items-start gap-2.5 rounded-2xl bg-brand-blue-soft p-3.5 text-xs leading-5 text-brand-deep">
+                  <Info size={15} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                  <span>Available upon request and subject to machine availability and laundry volume.</span>
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+            <Card className="rounded-3xl border border-border/70 bg-white shadow-card">
+              <CardContent className="p-6 sm:p-7">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Service turnaround</p>
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-2xl border border-primary/15 bg-brand-blue-soft/60 p-5">
+                    <div className="flex items-center gap-2">
+                      <span className="grid h-8 w-8 place-items-center rounded-lg bg-white text-primary shadow-sm">
+                        <Clock3 size={16} aria-hidden="true" />
+                      </span>
+                      <h3 className="font-bold text-brand-deep">Regular service</h3>
+                    </div>
+                    <p className="mt-3 text-2xl font-extrabold text-primary">No extra fee</p>
+                    <p className="mt-2.5 text-xs leading-5 text-muted-foreground">
+                      Processed according to the regular queue. Same-day service may be available when daily capacity allows. During peak periods, orders may be scheduled for next-day or later pickup.
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl border border-brand-red/15 bg-brand-red-soft p-5">
+                    <div className="flex items-center gap-2">
+                      <span className="grid h-8 w-8 place-items-center rounded-lg bg-white text-brand-red shadow-sm">
+                        <Zap size={16} aria-hidden="true" />
+                      </span>
+                      <h3 className="font-bold text-brand-deep">Rush service</h3>
+                    </div>
+                    <p className="mt-3 text-2xl font-extrabold tabular-nums text-brand-red">
+                      +{formatPrice(serviceSurcharges.rush.amount)} / {serviceSurcharges.rush.unit}
+                    </p>
+                    <p className="mt-2.5 text-xs leading-5 text-muted-foreground">
+                      {serviceSurcharges.rush.description}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="rounded-3xl border border-border/70 bg-white shadow-card">
+              <CardContent className="p-6 sm:p-7">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Laundry load capacity</p>
+                <div className="mt-5 grid gap-3.5 sm:grid-cols-2">
+                  {loadCapacities.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div key={item.title} className="rounded-2xl border border-border/80 bg-[#F9FCFF] p-4">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-sm font-bold text-brand-deep">{item.title}</p>
+                          <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${item.accent}`}>
+                            <Icon size={16} aria-hidden="true" />
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-2xl font-extrabold tabular-nums text-primary">{item.capacity}</p>
+                        <p className="mt-1.5 text-xs leading-5 text-muted-foreground">{item.description}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+                <p className="mt-4 flex items-start gap-2 text-[11px] leading-5 text-muted-foreground">
+                  <Info size={14} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                  <span>
+                    <strong className="text-brand-deep">Important:</strong> Load capacity may be reduced depending on size, thickness, weight and type of laundry to ensure proper washing and drying.
+                  </span>
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+
+          <p className="mx-auto mt-8 max-w-3xl text-center text-xs leading-5 text-muted-foreground">
+            Please contact NTA Lavamos to confirm availability and any current price-list updates before visiting.
+          </p>
+        </div>
+      </section>
+
+      <section id="about" className="bg-white py-14 sm:py-20">
+        <div className="container">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+            <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-white shadow-card">
+              <Image
+                src="/lavamos%20shop%201.jpg"
+                alt="Laundry machines, customer weighing scale and shop interior at NTA Lavamos Laundry Shop"
+                width={1400}
+                height={1050}
+                sizes="(max-width: 1023px) calc(100vw - 2.5rem), 560px"
+                className="h-[280px] w-full object-cover sm:h-[360px]"
+              />
+            </div>
+
+            <div>
+              <Badge variant="secondary">Why Choose NTA Lavamos?</Badge>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-brand-deep sm:text-4xl">
+                More Than Just Laundry
+              </h2>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground sm:text-base">
+                We keep your everyday clothes, towels, and comforters fresh and clean with dependable machines and friendly neighborhood service.
+              </p>
+
+              <ul className="mt-6 space-y-3.5">
+                {whyChoosePoints.map((point) => (
+                  <li key={point} className="flex items-center gap-3 text-sm font-semibold text-brand-deep sm:text-base">
+                    <CheckCircle2 size={20} className="shrink-0 text-primary" aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-14 overflow-hidden rounded-3xl bg-gradient-to-r from-[#0C3B75] via-[#0F498F] to-[#155DB5] px-6 py-8 text-white shadow-soft sm:px-10 sm:py-10">
+            <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+              <div className="flex items-center gap-5">
+                <div className="hidden h-20 w-20 shrink-0 overflow-hidden rounded-2xl border-2 border-white/25 bg-white/10 sm:block">
+                  <Image
+                    src="/lavamos%20shop.jpg"
+                    alt=""
+                    width={160}
+                    height={160}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Ready for fresher clothes?</h3>
+                  <p className="mt-1.5 max-w-xl text-sm text-white/85 sm:text-base">
+                    Visit NTA Lavamos on Poblacion Road today or call ahead at {business.phone}.
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href={business.phoneHref}
+                className="inline-flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-7 text-sm font-bold text-[#0C3B75] shadow-sm transition-all duration-150 hover:bg-[#E8F2FF] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C3B75] md:w-auto"
+              >
+                Call the Shop
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="visit" className="border-t border-[#DCE8F7] bg-[#EDF4FC] py-14 sm:py-20">
+        <div className="container">
+          <div className="grid overflow-hidden rounded-3xl border border-border/80 bg-white shadow-card lg:grid-cols-[0.82fr_1.18fr]">
+            <div className="p-6 sm:p-10 lg:p-12">
+              <Badge variant="secondary">Find the Shop</Badge>
+              <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-brand-deep sm:text-4xl">
+                Visit <span className="text-primary">NTA Lavamos.</span>
+              </h2>
+              <div className="mt-7 space-y-5 sm:mt-8 sm:space-y-6">
+                <div className="flex items-start gap-3">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-blue-soft text-primary">
+                    <MapPin size={18} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <strong className="block text-sm text-brand-deep">Address</strong>
+                    <span className="mt-0.5 block text-sm leading-6 text-muted-foreground">{business.address}</span>
+                  </span>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-blue-soft text-primary">
+                    <Clock3 size={18} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <strong className="block text-sm text-brand-deep">Opening hours</strong>
+                    <span className="mt-0.5 block text-sm text-muted-foreground">{business.hours}</span>
+                  </span>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-blue-soft text-primary">
+                    <Phone size={18} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <strong className="block text-sm text-brand-deep">Phone</strong>
+                    <a className="mt-0.5 inline-block text-sm font-bold text-primary hover:underline" href={business.phoneHref}>
+                      {business.phone}
+                    </a>
+                  </span>
+                </div>
+              </div>
+
+              <a
+                href={mapLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonVariants({ variant: "default", size: "lg" }), "mt-8 w-full sm:w-auto")}
+              >
+                Open in Google Maps
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="h-[300px] bg-brand-blue-soft sm:h-[380px] lg:h-auto lg:min-h-[440px]">
+              <iframe
+                title="Interactive Google Map showing NTA Lavamos Laundry Shop in Bato, Camarines Sur"
+                src={mapEmbed}
+                width="100%"
+                height="100%"
+                className="h-full min-h-[300px] w-full border-0 sm:min-h-[380px] lg:min-h-[440px]"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="bg-[#0B2545] text-white">
+        <div className="container py-12 sm:py-14">
+          <div className="grid gap-10 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_1fr] lg:gap-12">
+            <div>
+              <Link
+                href="#top"
+                className="inline-flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B2545]"
+                aria-label="NTA Lavamos home"
+              >
+                <Image
+                  src="/lavamos%20logo.jpg"
+                  alt="NTA Lavamos Laundry Shop logo"
+                  width={96}
+                  height={54}
+                  className="h-11 w-auto rounded-lg object-contain"
+                />
+                <span className="leading-tight">
+                  <strong className="block text-base font-extrabold tracking-tight text-white">NTA Lavamos</strong>
+                  <span className="block text-[11px] font-semibold text-white/70">Laundry Shop · Bato</span>
+                </span>
+              </Link>
+              <p className="mt-4 max-w-sm text-sm leading-6 text-white/75">
+                Your neighborhood laundry shop in Bato, Camarines Sur. Full-service wash, dry &amp; fold and self-service machines.
+              </p>
+              <a
+                href={business.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit NTA Lavamos on Facebook"
+                className="mt-5 inline-flex h-10 items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-xs font-bold text-white transition hover:border-brand-cyan/60 hover:bg-white/15 hover:text-brand-cyan"
+              >
+                <Facebook size={15} aria-hidden="true" />
+                Follow us on Facebook
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
 
             <nav aria-label="Footer navigation">
-              <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-brand-cyan">Explore</h3>
-              <ul className="mt-4 space-y-3 text-sm text-white/75">
-                <li><Link className="transition hover:text-brand-cyan focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan" href="#services">Services & rates</Link></li>
-                <li><Link className="transition hover:text-brand-cyan focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan" href="#gallery">Our shop</Link></li>
-                <li><Link className="transition hover:text-brand-cyan focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan" href="#visit">Location & hours</Link></li>
+              <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#7CC0FF]">Explore</h3>
+              <ul className="mt-4 space-y-3 text-sm font-medium text-white/80">
+                <li>
+                  <Link className="transition-colors hover:text-[#7CC0FF]" href="#top">Home</Link>
+                </li>
+                <li>
+                  <Link className="transition-colors hover:text-[#7CC0FF]" href="#services">Services</Link>
+                </li>
+                <li>
+                  <Link className="transition-colors hover:text-[#7CC0FF]" href="#pricing">Pricing</Link>
+                </li>
+                <li>
+                  <Link className="transition-colors hover:text-[#7CC0FF]" href="#about">Our Shop</Link>
+                </li>
+                <li>
+                  <Link className="transition-colors hover:text-[#7CC0FF]" href="#visit">Location</Link>
+                </li>
               </ul>
             </nav>
 
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-brand-cyan">Visit or contact</h3>
+              <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#7CC0FF]">Visit or Contact</h3>
               <ul className="mt-4 space-y-4 text-sm">
-                <li className="flex items-start gap-3"><MapPin size={17} className="mt-0.5 shrink-0 text-brand-cyan" /><div><span className="block font-semibold text-white">Address</span><a href={mapLink} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block leading-6 text-white/70 transition hover:text-brand-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan">Poblacion Road, Bato, Camarines Sur</a></div></li>
-                <li className="flex items-start gap-3"><Phone size={17} className="mt-0.5 shrink-0 text-brand-cyan" /><div><span className="block font-semibold text-white">Phone</span><a href={business.phoneHref} className="mt-1 inline-block text-white/70 transition hover:text-brand-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan">{business.phone}</a></div></li>
-                <li className="flex items-start gap-3"><Clock3 size={17} className="mt-0.5 shrink-0 text-brand-cyan" /><div><span className="block font-semibold text-white">Opening hours</span><span className="mt-1 block text-white/70">{business.hours}</span></div></li>
+                <li className="flex items-start gap-3">
+                  <MapPin size={17} className="mt-0.5 shrink-0 text-[#7CC0FF]" aria-hidden="true" />
+                  <div>
+                    <span className="block font-semibold text-white">Address</span>
+                    <a
+                      href={mapLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-0.5 inline-block leading-6 text-white/75 transition-colors hover:text-[#7CC0FF]"
+                    >
+                      Poblacion Road, Bato, Camarines Sur
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Phone size={17} className="mt-0.5 shrink-0 text-[#7CC0FF]" aria-hidden="true" />
+                  <div>
+                    <span className="block font-semibold text-white">Phone</span>
+                    <a
+                      href={business.phoneHref}
+                      className="mt-0.5 inline-block text-white/75 transition-colors hover:text-[#7CC0FF]"
+                    >
+                      {business.phone}
+                    </a>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <Clock3 size={17} className="mt-0.5 shrink-0 text-[#7CC0FF]" aria-hidden="true" />
+                  <div>
+                    <span className="block font-semibold text-white">Opening hours</span>
+                    <span className="mt-0.5 block text-white/75">{business.hours}</span>
+                  </div>
+                </li>
               </ul>
             </div>
           </div>
 
-          <div className="mt-9 border-t border-white/10 pt-5 text-xs text-white/55">
+          <div className="mt-6 flex flex-col gap-2 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} NTA Lavamos Laundry Shop. All rights reserved.</p>
+            <p className="font-semibold text-white/85">Clean Clothes. Lighter Days.</p>
           </div>
         </div>
       </footer>

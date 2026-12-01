@@ -4,11 +4,21 @@ import { cn } from "@/lib/utils";
 export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: "default" | "secondary" | "outline";
 }
+
 export function Badge({ className, variant = "default", ...props }: BadgeProps) {
   const variants = {
     default: "border-transparent bg-primary text-primary-foreground",
-    secondary: "border-transparent bg-secondary text-secondary-foreground",
-    outline: "text-foreground",
+    secondary: "border-primary/15 bg-brand-blue-soft text-primary",
+    outline: "border-border bg-white/90 text-foreground",
   };
-  return <div className={cn("inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold", variants[variant], className)} {...props} />;
+  return (
+    <div
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-bold tracking-tight",
+        variants[variant],
+        className
+      )}
+      {...props}
+    />
+  );
 }
