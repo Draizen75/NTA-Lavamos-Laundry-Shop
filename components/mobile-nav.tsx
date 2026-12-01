@@ -62,7 +62,7 @@ export function MobileNav({ facebookHref, phoneHref }: MobileNavProps) {
         aria-expanded={open}
         aria-controls="mobile-navigation-panel"
         onClick={() => setOpen((value) => !value)}
-        className={cn(buttonVariants({ variant: "outline", size: "icon" }))}
+        className={cn(buttonVariants({ variant: "outline", size: "icon" }), "border-slate-300 bg-white text-brand-deep")}
       >
         {open ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
       </button>

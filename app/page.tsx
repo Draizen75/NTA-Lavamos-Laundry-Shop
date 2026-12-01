@@ -179,9 +179,9 @@ export default function Home() {
               Clean Clothes. Lighter Days.
             </Badge>
 
-            <h1 className="mt-5 text-[clamp(2.35rem,6vw,4.15rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-brand-deep sm:mt-6">
+            <h1 className="mt-5 text-[clamp(2rem,7.6vw,4.15rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-brand-deep sm:mt-6">
               Fresh, Clean Laundry{" "}
-              <span className="block text-primary">in Bato, Cam. Sur</span>
+              <span className="block text-primary">in Bato, Cam.&nbsp;Sur</span>
             </h1>
 
             <p className="mt-4 max-w-lg text-sm leading-7 text-muted-foreground sm:mt-5 sm:text-base sm:leading-7">
@@ -205,41 +205,41 @@ export default function Home() {
               </Link>
             </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-3 border-t border-border/70 pt-6 sm:mt-10 sm:max-w-lg sm:gap-6">
-              <div className="flex items-start gap-2">
-                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary">
+            <div className="mt-8 grid grid-cols-1 gap-3.5 border-t border-border/70 pt-6 sm:mt-10 sm:max-w-lg sm:grid-cols-3 sm:gap-5">
+              <div className="flex items-center gap-2.5 sm:items-start">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary sm:mt-0.5 sm:h-7 sm:w-7">
                   <Zap size={14} aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs font-extrabold text-brand-deep sm:text-sm">Fast Service</p>
-                  <p className="text-[11px] text-muted-foreground">Regular &amp; Rush</p>
+                  <p className="text-sm font-extrabold text-brand-deep">Fast Service</p>
+                  <p className="text-xs text-muted-foreground sm:text-[11px]">Regular &amp; Rush</p>
                 </div>
               </div>
-              <div className="flex items-start gap-2">
-                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary">
+              <div className="flex items-center gap-2.5 sm:items-start">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary sm:mt-0.5 sm:h-7 sm:w-7">
                   <ShieldCheck size={14} aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs font-extrabold text-brand-deep sm:text-sm">Clean Care</p>
-                  <p className="text-[11px] text-muted-foreground">Wash · Dry · Fold</p>
+                  <p className="text-sm font-extrabold text-brand-deep">Clean Care</p>
+                  <p className="text-xs text-muted-foreground sm:text-[11px]">Wash · Dry · Fold</p>
                 </div>
               </div>
-              <div className="flex items-start gap-2">
-                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary">
+              <div className="flex items-center gap-2.5 sm:items-start">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-blue-soft text-primary sm:mt-0.5 sm:h-7 sm:w-7">
                   <Smile size={14} aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs font-extrabold text-brand-deep sm:text-sm">Affordable</p>
-                  <p className="text-[11px] text-muted-foreground">From ₱10 – ₱190</p>
+                  <p className="text-sm font-extrabold text-brand-deep">Affordable</p>
+                  <p className="text-xs text-muted-foreground sm:text-[11px]">From ₱10 – ₱190</p>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div className="mb-3 flex items-center justify-end gap-2 pr-2">
-              <Sparkles size={18} className="text-primary/70" aria-hidden="true" />
-              <p className="font-hand -rotate-2 text-xl font-bold text-brand-navy sm:text-2xl">
+            <div className="mb-3 flex items-center justify-center gap-2 sm:justify-end sm:pr-2">
+              <Sparkles size={18} className="shrink-0 text-primary/70" aria-hidden="true" />
+              <p className="font-hand -rotate-1 text-center text-xl font-bold text-brand-navy sm:-rotate-2 sm:text-right sm:text-2xl">
                 We do the laundry, so you don&apos;t have to!
               </p>
             </div>
@@ -253,7 +253,7 @@ export default function Home() {
                 sizes="(max-width: 1023px) calc(100vw - 2.5rem), 520px"
                 className="h-[290px] w-full object-cover sm:h-[370px] lg:h-[420px]"
               />
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 rounded-2xl bg-white/95 px-4 py-2.5 shadow-card backdrop-blur-sm">
+              <div className="absolute bottom-3 left-3 right-3 flex flex-col items-start gap-1 rounded-2xl bg-white/95 px-4 py-2.5 shadow-card backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                 <div className="flex items-center gap-2 text-xs font-bold text-brand-deep">
                   <MapPin size={14} className="shrink-0 text-primary" aria-hidden="true" />
                   <span>Poblacion Road, Bato</span>
@@ -610,7 +610,7 @@ export default function Home() {
       </section>
 
       <footer className="bg-[#0B2545] text-white">
-        <div className="container py-12 sm:py-14">
+        <div className="container py-12 pb-20 sm:py-14 sm:pb-14">
           <div className="grid gap-10 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.75fr_1fr] lg:gap-12">
             <div>
               <Link
